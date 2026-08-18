@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  edge-gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - JWT_SECRET=super-secret-zero-trust-key-for-dev
+    depends_on:
+      - mock-backend
+
+  mock-backend:
+    image: nginx:latest
+    # Just to prevent compose errors if the gateway attempts to proxy during local testing
