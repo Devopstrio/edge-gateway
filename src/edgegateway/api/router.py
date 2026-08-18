@@ -7,7 +7,7 @@ gateway_router = APIRouter()
 
 # The catch-all route for the API Gateway
 # It enforces the `authenticate_request` dependency globally for all requests hitting this router.
-@gateway_router.route("/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD"])
+@gateway_router.api_route("/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD"])
 async def catch_all_proxy(
     request: Request, 
     path: str,
