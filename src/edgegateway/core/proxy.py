@@ -51,7 +51,7 @@ async def forward_request(request: Request, path: str) -> Response:
         )
     except httpx.RequestError as exc:
         logger.error("Backend service unreachable", target_url=target_url, error=str(exc))
-        raise HTTPException(status_code=502, detail="Bad Gateway: Backend service unreachable")
+        raise HTTPException(status_code=502, detail="Bad Gateway: Backend service unreachable") from exc
 
     # Return the response exactly as it came from the backend
     return Response(
