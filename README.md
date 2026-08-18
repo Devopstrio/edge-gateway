@@ -55,3 +55,37 @@ To spin up the Gateway and mock out the internal network routing, use Docker Com
 ```bash
 docker-compose up -d --build
 ```
+
+---
+
+## 4. Core Features & Routes
+
+### Stateless JWT Authentication Middleware
+The API Gateway doesn't make an expensive network hop to the IDP on every request. It parses the `Authorization: Bearer <TOKEN>` header and cryptographically verifies the `HS256` signature instantly in memory. If invalid, it returns `401 Unauthorized` before the proxy engine is even invoked.
+
+### Global Path Routing
+The Catch-All API router forwards paths via `httpx.AsyncClient` connection pools directly to the backing service.
+
+* **`/api/v1/auth/*`** → Proxied to **`edge-security`** (Node Provisioning & Authentication)
+* **`/api/v1/keys/*`** → Proxied to **`edge-security`** (API Keys)
+* **`/api/v1/fleet/*`** → Proxied to **`edge-management`** (Desired State Configurations)
+* **`/api/v1/telemetry/*`** → Proxied to **`edge-observability`** (Metrics and Logs)
+* **`/metrics`** → Proxied to **`edge-observability`** (Prometheus Cloud Scraper Endpoint)
+
+---
+
+## 5. Development & CI/CD
+
+This repository enforces strict CI compliance.
+To run the checks locally:
+
+```bash
+# Format and sort imports
+ruff check . --fix
+
+# Static Type Checking
+mypy src/ tests/
+
+# Test Suite with Coverage
+pytest tests/ -v --cov=src
+```

@@ -1,6 +1,7 @@
 import os
 
 import jwt
+from typing import Any
 import structlog
 from fastapi import HTTPException, Request
 
@@ -20,7 +21,7 @@ PUBLIC_PATHS = [
     "/metrics"
 ]
 
-def verify_jwt_token(token: str) -> dict[str, str]:
+def verify_jwt_token(token: str) -> dict[str, Any]:
     try:
         payload = jwt.decode(token, JWT_SECRET, algorithms=[ALGORITHM])
         return payload
