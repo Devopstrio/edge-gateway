@@ -1,7 +1,7 @@
 import os
+from typing import Any
 
 import jwt
-from typing import Any
 import structlog
 from fastapi import HTTPException, Request
 
